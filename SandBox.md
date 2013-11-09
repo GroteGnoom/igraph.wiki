@@ -18,10 +18,38 @@ http://stackoverflow.com/questions/16889421/how-to-insert-javascript-to-enable-m
 
 ## Style
 
-<div class="comment-header">[[http://igraph.org]]</div>
-
 <div class="dashboard-tabs">
-<p>
-[[http://igraph.org/img/igraph2.svg]]
-</p>
+<table cellpadding="0" cellspacing="0" width="100%" border="1">
+
+<tr>
+<td><strong>IGraph logo</strong>
+<a href="http://igraph.org">[[http://igraph.org/img/igraph2.svg|width=245px]]</a>
+</td>
+<td><strong>IGraph logo</strong>
+<a href="http://igraph.org">[[http://igraph.org/img/igraph2.svg|width=245px]]</a>
+</td>
+<td><strong>IGraph logo</strong>
+<a href="http://igraph.org">[[http://igraph.org/img/igraph2.svg|width=245px]]</a>
+</td>
+<td><strong>IGraph logo</strong>
+<a href="http://igraph.org">[[http://igraph.org/img/igraph2.svg|width=245px]]</a>
+</td>
+</tr>
+
+<tr>
+<td><strong>IGraph logo</strong>
+<a href="http://igraph.org">[[http://igraph.org/img/igraph2.svg|width=245px|alt=How to plot the igraph logo with igraph itself]]</a>
+</td>
+<td><strong>IGraph logo</strong>
+<a href="http://igraph.org">[[http://igraph.org/img/igraph2.svg|width=245px]]</a>
+</td>
+<td><strong>IGraph logo</strong>
+<a href="http://igraph.org">[[http://igraph.org/img/igraph2.svg|width=245px]]</a>
+</td>
+<td><strong>IGraph logo</strong>
+<a href="http://igraph.org">[[http://igraph.org/img/igraph2.svg|width=245px]]</a>
+</td>
+</tr>
+
+</table>
 </div>
