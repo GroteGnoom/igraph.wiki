@@ -18,5 +18,5 @@ http://stackoverflow.com/questions/16889421/how-to-insert-javascript-to-enable-m
 
 ## Style
 
-<div class="menu">[[http://igraph.org]]</div>
+<div class="menu"><span class="repo-access-false">[[http://igraph.org]]</span></div>
 
