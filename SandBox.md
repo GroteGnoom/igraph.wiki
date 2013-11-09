@@ -11,3 +11,7 @@ Does not really work, not sure why...
 
 \\(2^2\\)
 
+Does not work, either. An it won't:
+http://stackoverflow.com/questions/16889421/how-to-insert-javascript-to-enable-mathjax-on-github-wiki-pages
+
+:(
