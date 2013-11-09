@@ -20,3 +20,8 @@ http://stackoverflow.com/questions/16889421/how-to-insert-javascript-to-enable-m
 
 <div class="comment-header">[[http://igraph.org]]</div>
 
+<div class="dashboard-tabs">
+<p>
+[[http://igraph.org/img/igraph2.svg]]
+</p>
+</div>
