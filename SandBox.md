@@ -3,10 +3,10 @@
 ## Style
 
 <div class="button-group">
-<a class="button" href="http://igraph.org">This is a test<br>[[http://igraph.org/img/igraph2.svg|width=200px|height=200px]]</a>
-<a class="button" href="http://igraph.org">This is a test<br>[[http://igraph.org/img/igraph2.svg|width=200px|height=200px]]</a>
-<a class="button" href="http://igraph.org">This is a test<br>[[http://igraph.org/img/igraph2.svg|width=200px|height=200px]]</a>
-<a class="button" href="http://igraph.org">This is a test<br>[[http://igraph.org/img/igraph2.svg|width=200px|height=200px]]</a>
+<a class="button" href="http://igraph.org">This is a test<br>[[http://igraph.org/img/igraph2.svg|width=180px|height=180px]]</a>
+<a class="button" href="http://igraph.org">This is a test<br>[[http://igraph.org/img/igraph2.svg|width=180px|height=180px]]</a>
+<a class="button" href="http://igraph.org">This is a test<br>[[http://igraph.org/img/igraph2.svg|width=180px|height=180px]]</a>
+<a class="button" href="http://igraph.org">This is a test<br>[[http://igraph.org/img/igraph2.svg|width=180px|height=180px]]</a>
 </div>
 
 <div class="button-group">
