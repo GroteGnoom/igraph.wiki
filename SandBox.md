@@ -11,12 +11,14 @@
 </div>
 </p>
 
+<p>
 <div class="button-group">
 <button class="button"<a href="http://igraph.org">This is a test<br>[[http://igraph.org/img/igraph2.svg|width=180px|height=180px]]</a></button>
 <button class="button"<a href="http://igraph.org">This is a test<br>[[http://igraph.org/img/igraph2.svg|width=180px|height=180px]]</a></button>
 <button class="button"<a href="http://igraph.org">This is a test<br>[[http://igraph.org/img/igraph2.svg|width=180px|height=180px]]</a></button>
 <button class="button"<a href="http://igraph.org">This is a test<br>[[http://igraph.org/img/igraph2.svg|width=180px|height=180px]]</a></button>
 </div>
+</p>
 
 ## Including a file
 
