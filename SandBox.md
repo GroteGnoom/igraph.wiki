@@ -2,12 +2,6 @@
 
 ## Style
 
-<div class="button">
-<a href="http://igraph.org">This is a test<br>[[http://igraph.org/img/igraph2.svg|width=200px|height=200px]]</a>
-</div>
-
-<a class="button" href="http://igraph.org">This is a test<br>[[http://igraph.org/img/igraph2.svg|width=200px|height=200px]]</a>
-
 <div class="buttongroup">
 <a class="button" href="http://igraph.org">This is a test<br>[[http://igraph.org/img/igraph2.svg|width=200px|height=200px]]</a>
 <a class="button" href="http://igraph.org">This is a test<br>[[http://igraph.org/img/igraph2.svg|width=200px|height=200px]]</a>
