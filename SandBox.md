@@ -18,6 +18,13 @@ http://stackoverflow.com/questions/16889421/how-to-insert-javascript-to-enable-m
 
 ## Style
 
+<div class="button">
+<a href="http://igraph.org">This is a test<br>[[http://igraph.org/img/igraph2.svg|width=200px|height=200px]]</a>
+</div>
+
+<a class="button" href="http://igraph.org">This is a test<br>[[http://igraph.org/img/igraph2.svg|width=200px|height=200px]]</a>
+
+
 <div class="pagination">
 
 <a href="http://igraph.org">This is a test<br>[[http://igraph.org/img/igraph2.svg|width=200px|height=200px]]</a>
