@@ -5,12 +5,14 @@ This is valid for the `0.7.0` release, will be updated for later releases.
 3. Build C/R/Python package on Jenkins, so that the packages are uploaded to the web server.
 4. Submit the R package to CRAN. Wait until it goes through.
 5. Create and upload the homepage:
+
   ```
   cd www
   make deploy
   ```
 6. Write release notes as a Jekyll post, separate notes for R/C/Python, with a future date, so that it is not shown yet.
 7. Upload the Python source package to Pypi
+
   ```
   cd interfaces/python
   python setup.py sdist register upload
