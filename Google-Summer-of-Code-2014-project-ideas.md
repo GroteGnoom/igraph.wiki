@@ -59,3 +59,8 @@ Parallel versions of several (~10-30) graph algorithms in igraph.
 #### Used technologies
 
 C/C++, OpenMP
+
+#### Mentor
+
+Gabor Csardi
+
