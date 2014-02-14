@@ -1,6 +1,6 @@
 ### About igraph
 
-Igraph is a software package and platform for graph algorithms, both classic and recent. It is written in C (with some C++ libraries included), and has interfaces from R and Python. This allows users quick prototyping in a high level language, and also efficient implementations in C/C++. 
+Igraph is a software package and platform for graph algorithms, both classic and recent. It is written in C (with some C++ libraries included), and has interfaces from GNU R (http://www.r-project.org) and Python. This allows users quick prototyping in a high level language, and also efficient implementations in C/C++. 
 
 Its main focus is efficient handling of sparse graphs, that fit into the memory. It implements algorithms to generate various random graphs, calculate shortest paths, cliques, vertex centrality indices, maximum flows, community structure, and a lot more.
 
