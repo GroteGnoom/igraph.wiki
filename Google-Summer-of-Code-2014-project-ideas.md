@@ -10,7 +10,7 @@ igraph development takes place on github: https://github.com/igraph/igraph.
 
 ### Project ideas
 
-#### Julia interface for igraph
+#### 1 Julia interface for igraph
 
 ##### Brief explanation
 
@@ -30,9 +30,32 @@ C, Julia, potentially Python (for auto-generating the wrapper), since Julia is n
 
 Gabor Csardi, with help from Julia developers
 
-### Web-based graph editor
+### 2 Web-based graph editor
 
+While the R/Python igraph interfaces support graph drawing, this drawings are static, and no interactive graph editing is possible currently (apart from a very basic editor in Tcl/Tk, which turned out to be a dead end). This project is about implementing a web-based graph editor, that is platform independent, and can be used in a standalone mode or connected to an R or Python process, through websockets.
 
+#### Expected results
 
-### Parallel graph algorithms using OpenMP
+A functional graph editor that can be used in standalone mode, or connected to an R or Python process. Support for controlling the editor in the igraph R and/or Python packages.
 
+#### Used technologies
+
+JavaScript or CoffeeScript, probably d3.js, R and/or Python, websockets.
+
+#### Mentor
+
+Gabor Csardi and/or Tamas Nepusz depending on whether the R or Python connection (or both) will be implemented.
+
+### 3 Parallel graph algorithms using OpenMP
+
+igraph is one of the fastest piece of software for graph algorithms. It is, however, sequential, uses no parallelism. The proposed project is modifying a selected set of algorithms, already implemented in igraph, and creating their parallel version using OpenMP. OpenMP can be used in the R and Python interfaces as well, so not only the C/C++ core library would benefit from this.
+
+There are many super linear algorithms (linear algorithms are probably not worth to perform in parallel) in igraph that can be parallelized relatively easily with OpenMP, e.g. betweenness and closeness centrality scores, transitivity calculation, clique enumeration, some of the community detection algorithms, shortest path based algorithms, etc.
+
+#### Expected results
+
+Parallel versions of several (~10-30) graph algorithms in igraph.
+
+#### Used technologies
+
+C/C++, OpenMP
