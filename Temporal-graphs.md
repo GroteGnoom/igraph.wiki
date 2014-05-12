@@ -29,6 +29,8 @@ With more details, we need 4 new vectors (integers this time!): `vb`, `eb`, `vd`
 - We also assume that edges are ordered according to their birth dates, and `eb[t]` contains the smallest edge id born at time step `t`. There is a guard element at the end of the vector.
 - Vectors `vd` and `ed` contain the death times of the vertices and edges. In a strictly growing network, where vertices and edges never die, these are not used at all.
 
+An additional change is that `oi` and `ii` as well are ordered according to the birth times first (and then according to source and target vertices). This makes it easy to find incident edges of a vertex, within a given time period. Since all edges and vertices are supposed to live forever (i.e. born in time step 0 and die in time step Inf), this is a natural generalization on the current data type.
+
 This representation has several nice properties:
 
 1. Being an extension of the static representation, all existing igraph functions work properly on dynamic graphs, by simply ignoring the time information and using all vertices/edges ever present. 
