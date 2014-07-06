@@ -48,7 +48,8 @@ igraph_time_t igraph_now(const igraph_t *graph);
 Simply queries the `now` cursor of a graph. (For non-temporal graphs it returns `IGRAPH_END`.)
 
 ```c
-int igraph_time_last(const igraph_t *graph, igraph_time_t *vertex, igraph_time_t *edge,
+int igraph_time_last(const igraph_t *graph, igraph_time_t *vertex, 
+                     igraph_time_t *edge,
                      igraph_time_t *vertex_or_edge);
 ```
 
