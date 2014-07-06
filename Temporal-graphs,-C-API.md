@@ -41,12 +41,54 @@ int igraph_add_edges_at(igraph_data_type_temp_t *graph,
 
 ### Query temporal information
 
+```c
+igraph_time_t igraph_now(const igraph_t *graph);
+```
+
+Simply queries the `now` cursor of a graph. (For non-temporal graphs it returns `IGRAPH_END`.)
+
+```c
+int igraph_time_last(const igraph_t *graph, igraph_time_t *vertex, igraph_time_t *edge,
+                     igraph_time_t *vertex_or_edge);
+```
+
+Returns the time step in (=before) which the last vertex, edge, or either of them, were added or deleted. In other words it gives the time step of the last vertex or edge (or either) event.
+
+```c
+int igraph_vertices_range(const igraph_t *graph, igraph_vs_t vs,
+                igraph_vector_time_t *active, igraph_vector_time_t *inactive);
+int igraph_edges_range(const igraph_t *graph, igraph_vs_t es,
+                igraph_vector_time_t *active, igraph_vector_time_t *inactive);
+```
+
+Queries the birth and death times of vertices and edges. `active` and `inactive` may by null pointers, in which case they are ignored.
+
 
 
 ### Iterating over time
 
+```c
+int igraph_time_goto(igraph_t *graph, igraph_time_t at);
+int igraph_time_next(igraph_t *graph);
+int igraph_time_prev(igraph_t *graph);
+int igraph_time_reset(igraph_t *graph);
+```
+
+Set the `now` pointer. `igraph_time_reset` goes back to `IGRAPH_BEGINNING`.
+
 ### Slicing in place
 
-This essentially means setting the `now` cursor. 
+This essentially means setting the `now` cursor, and can be used to avoid copying the graph.
 
-### Slicing 
+### Slicing
+
+```c
+int igraph_time_slice(const igraph_t *graph, igraph_t *result,
+                      igraph_time_t from, igraph_time_t to);
+```
+
+Create a new graph that only includes the vertices and edges that were present at `to`, but exclude the vertices and edges that were present in the time step before `from`. I.e. if `from` is `IGRAPH_BEGINNING`, then exactly the graph at `to` will be returned.
+
+### The minimal interface
+
+All of this API will be implemented on top a minimal API, that has direct access to the `igraph_t`. This includes the following functions: TODO.
