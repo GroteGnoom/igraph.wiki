@@ -8,10 +8,6 @@ Every graph has a `now` cursor, which points to a time point. All graph operatio
 
 Vertices and edges are added _before_ a time step, i.e. a vertex added _in_ time step 5, is in fact added _before_ time step 5, and is present in the graph, if `now` is set to 5.
 
-### Vertex and edge ids
-
-Global and local ids...
-
 ### Compatibility
 
 By default igraph graphs are not temporal, in other words we assume that there is a single time step (`IGRAPH_BEGINNING`) when all vertices and edges were added to a graph.
