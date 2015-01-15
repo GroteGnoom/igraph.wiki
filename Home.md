@@ -1,1 +1,1 @@
-Welcome to the igraph wiki!
+[[Google Summer of Code 2015]]
