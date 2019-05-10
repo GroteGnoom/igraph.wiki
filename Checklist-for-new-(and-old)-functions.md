@@ -1,0 +1,25 @@
+**Go through this checklist when implementing new functions for igraph.**
+
+### Basics
+
+ - Did you use `IGRAPH_CHECK` where necessary?
+
+ - Did you make the function interruptible?
+
+ - Did you make sure that all allocated memory is freed even if the function is interrupted? (See `IGRAPH_FINALLY`)
+
+### Check the input for validity
+
+ - Did you think about whether this algorithm (or its implementation) works with undirected/directed graphs? Graphs with self-loops? Graphs with multi-edges?
+
+ - If the function ignores edge directions, but does not work with multigraphs, did you consider that a directed graph with reciprocal edges (`1->2`, `2->1`) is effectively treated as a multigraph?
+
+ - If the input is a graph: Did you check edge cases, such as the null graph, singleton graph, etc.? Special cases such as complete graphs, disconnected graphs, etc.?
+
+### For implementations that use C++
+
+ - Make sure to catch any exceptions and translate them to igraph error codes. No exception should escape an `extern "C"` function. Remember that C++ standard library functions may throw exceptions too (e.g. out of memory)
+
+### When integrating a library
+
+ - Some libraries print debugging output to the console using `printf`/`fprintf`. Make sure this printing is disabled.
