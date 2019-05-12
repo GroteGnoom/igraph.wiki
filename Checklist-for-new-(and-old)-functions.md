@@ -23,3 +23,9 @@
 ### When integrating a library
 
  - Some libraries print debugging output to the console using `printf`/`fprintf`. Make sure this printing is disabled.
+
+### Documentation
+
+ - Remember to document what is valid input (see Check input for validity section above).
+
+ - When adding references, make sure to use a DOI-based permalink. Such links are guaranteed not to break.
