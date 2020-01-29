@@ -18,7 +18,7 @@
 
 ### For implementations that use C++
 
- - Make sure to catch any exceptions and translate them to igraph error codes. No exception should escape an `extern "C"` function. Remember that C++ standard library functions may throw exceptions too (e.g. out of memory)
+ - Make sure to catch any exceptions and translate them to igraph error codes. No exception should escape an `extern "C"` function. Remember that C++ standard library functions may throw exceptions too (e.g. out of memory).
 
 ### When integrating a library
 
@@ -26,6 +26,6 @@
 
 ### Documentation
 
- - Remember to document what is valid input (see Check input for validity section above).
+ - Remember to document what is valid input (see _Check input for validity_ section above).
 
  - When adding references, make sure to use a DOI-based permalink. Such links are guaranteed not to break.
