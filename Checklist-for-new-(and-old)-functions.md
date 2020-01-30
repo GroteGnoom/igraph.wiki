@@ -29,3 +29,7 @@
  - Remember to document what is valid input (see _Check input for validity_ section above).
 
  - When adding references, make sure to use a DOI-based permalink. Such links are guaranteed not to break.
+
+### Changelog
+
+ - After merging a new feature or a breaking change, immediately add a note in [CHANGELOG.md](https://github.com/igraph/igraph/blob/master/CHANGELOG.md) under the [Unreleased] heading.
