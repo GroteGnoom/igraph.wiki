@@ -16,7 +16,7 @@
 
  - If the input is a graph: Did you check edge cases, such as the null graph, singleton graph, etc.? Special cases such as complete graphs, disconnected graphs, etc.?
 
- - If the algorithm works with weighted graphs, does it requires non-negative or strictly positive weights? Does the program check the weight vector for validity (including length)?
+ - If the algorithm works with weighted graphs, does it require non-negative or strictly positive weights? Does the program check the weight vector for validity (including length)?
 
 ### For implementations that use C++
 
