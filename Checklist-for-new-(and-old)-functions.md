@@ -16,6 +16,8 @@
 
  - If the input is a graph: Did you check edge cases, such as the null graph, singleton graph, etc.? Special cases such as complete graphs, disconnected graphs, etc.?
 
+ - If the algorithm works with weighted graphs, does it requires non-negative or strictly positive weights? Does the program check the weight vector for validity (including length)?
+
 ### For implementations that use C++
 
  - Make sure to catch any exceptions and translate them to igraph error codes. No exception should escape an `extern "C"` function. Remember that C++ standard library functions may throw exceptions too (e.g. out of memory).
