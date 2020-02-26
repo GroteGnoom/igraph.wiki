@@ -8,6 +8,8 @@
 
  - Did you make sure that all allocated memory is freed even if the function is interrupted? (See `IGRAPH_FINALLY`)
 
+ - Did you include the function definition in `functions.def`? This file is needed to build the R interface.
+
 ### Check the input for validity
 
  - Did you think about whether this algorithm (or its implementation) works with undirected/directed graphs? Graphs with self-loops? Graphs with multi-edges?
