@@ -34,6 +34,8 @@
 
  - When adding references, make sure to use a DOI-based permalink. Such links are guaranteed not to break.
 
+ - When appropriate, mention reasonable default parameter values, as a guide to the maintainers of the high-level interfaces.
+
 ### Changelog
 
  - After merging a new feature or a breaking change, immediately add a note in [CHANGELOG.md](https://github.com/igraph/igraph/blob/master/CHANGELOG.md) under the [Unreleased] heading.
