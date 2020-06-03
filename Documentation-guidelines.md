@@ -85,12 +85,12 @@ A special object type is `\section`, used to describe an entire functionality ar
 
 Keep it as short as possible. This text will appear in the table of contents, as well as in the function index. It should make it clear what the function does, especially when this is unclear from the name.
 
-Use sentence case and end in a fullstop.
+Use sentence case and end in a period.
 
 Use one of the following styles:
 
- - State what the function *does* in 3rd person. E.g., `igraph_add_edge` — "Adds an edge to the graph.", *not* "Add an edge to the graph."
- - State what the result *is*. E.g., `igraph_vector_sum` — "Sum of the vector elements." This style is recommended for functions which return their result directly as a return value (not through an output parameter).
+ - State what the function *does* in 3rd person. For example, `igraph_add_edge` — "Adds an edge to the graph.", *not* "Add an edge to the graph."
+ - State what the result *is*. For example, `igraph_vector_sum` — "Sum of the vector elements." This style is recommended for functions which return their result directly as a return value (not through an output parameter).
  - Question style, e.g. `igraph_is_bipartite` — "Is the graph bipartite?"
 
 ----
@@ -105,11 +105,11 @@ Use one of the following styles:
 
 The brief description is followed by a detailed explanation of what the function does. This section is **optional**.
 
-Aim for clear and concise writing. Write for a non-expert audience. For many users, igraph will be their first introduction to several graph theory or network science concepts.
+Aim for clear and concise writing. Write for a non-expert audience. For many users, `igraph` will be their first introduction to several graph theory or network science concepts.
 
 It is recommended to include the following:
 
- - A short (possibly single-sentence) explanation of the graph theoretical concept that the function deals with, e.g. "Cliques are fully connected subgraphs." This is especially important if the term does not have a consistent usage in the literature.
+ - A short explanation (possibly a single sentence) of the graph theoretical concept that the function deals with, e.g. "Cliques are fully connected subgraphs." This is especially important if the term does not have a consistent usage in the literature.
 
  - Describe what the function does in detail. Explain any special or non-obvious features of this specific implementation.
 
@@ -155,7 +155,7 @@ There are several other markup constructs, some of which are shown in the exampl
 
 Each parameter of the function is described in order. This section is **mandatory**.
 
-Use sentence case and end the descriptions of each parameter with a fullstop.
+Use sentence case and end the description of each parameter with a period.
 
 ----
 
@@ -175,7 +175,7 @@ Use sentence case and end the descriptions of each parameter with a fullstop.
 
 `\return` describes the meaning a function's return value. For functions, it is **mandatory**. 
 
-When the return value is an error code, listing the possible codes and describing them is optional. Usually, this is done only when the function generates certain error codes in specific situations which merit discussion, or would aid the user in determining the reason for an error.
+When the return value is an error code, listing the possible codes and describing them is optional. Usually, this is done only when the function generates certain error codes in specific situations that merit discussion, or would aid the user in determining the reason for an error.
 
 ----
 
