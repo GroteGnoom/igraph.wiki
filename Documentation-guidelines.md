@@ -47,24 +47,26 @@
  * \example examples/simple/igraph_similarity.c
  */
 
- int igraph_similarity_dice(const igraph_t *graph, igraph_matrix_t *res,
-                            const igraph_vs_t vids,
-                            igraph_neimode_t mode, igraph_bool_t loops)
+int igraph_similarity_dice(const igraph_t *graph, igraph_matrix_t *res,
+                           const igraph_vs_t vids,
+                           igraph_neimode_t mode, igraph_bool_t loops)
 ```
 ----
 
 ### General style guidelines 
+
 **Functions and other symbols** are documented:
 
-- Right before they are defined (`.c` files) or declared (`.h` files, less common)
-- In *documentation comments* starting with the special string `/**` and ending with `*/`
-- With one empty line after the documentation
+ - Right before they are defined (`.c` files) or declared (`.h` files, less common)
+ - In *documentation comments* starting with the special string `/**` and ending with `*/`
+ - With one empty line after the documentation
 
 Within the documentation block:
 
-- Use American English
-- Limit each line to 92 characters for readability (wrap lines if needed)
-- Use tags starting with a backslash (`\`) such as `\function`, `\brief`, `\param` and `\return`
+ - Use American English
+ - Use tags starting with a backslash (`\`) such as `\function`, `\brief`, `\param` and `\return`
+
+The function prototype will be copied into the documentation verbatim. Limit it to a width of 92 characters or less to avoid horizontally scrolling code blocks in the documentation. Wrap lines if necessary.
 
 ----
 
