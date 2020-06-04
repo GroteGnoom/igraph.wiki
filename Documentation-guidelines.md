@@ -1,5 +1,4 @@
-
-Functions and other symbols are documented in *documentation comments* starting with `/**`. The following is an example:
+### Example
 
 ```c
 /**
@@ -52,14 +51,20 @@ Functions and other symbols are documented in *documentation comments* starting 
                             const igraph_vs_t vids,
                             igraph_neimode_t mode, igraph_bool_t loops)
 ```
+----
 
 ### General style guidelines 
+**Functions and other symbols** are documented:
 
-The documentation comment should precede the function definition or declaration (usually the former), and should be separated from it by one empty line. It must be written in American English.
+- Right before they are defined (`.c` files) or declared (`.h` files, less common)
+- In *documentation comments* starting with the special string `/**` and ending with `*/`
+- With one empty line after the documentation
 
-The function definition should not have any lines longer than 92 characters, in order to avoid horizontally scrolling code blocks in the HTML documentation. Wrap the lines as needed to keep everything within 92 characters.
+Within the documentation block:
 
-Let us now look at the structure of a documentation comment part by part.
+- Use American English
+- Limit each line to 92 characters for readability (wrap lines if needed)
+- Use tags starting with a backslash (`\`) such as `\function`, `\brief`, `\param` and `\return`
 
 ----
 
@@ -208,4 +213,4 @@ Mentioning the *time complexity* of the algorithm is **optional** but recommende
  * \example examples/simple/igraph_similarity.c
 ```
 
-A short example program can be included here. It is **optional**.  
+A short example program can be included here. It is **optional**. Routine machine tests should *not* be referenced here, only examples dedicated to humans.
