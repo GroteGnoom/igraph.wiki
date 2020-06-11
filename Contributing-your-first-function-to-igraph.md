@@ -189,9 +189,111 @@ int igraph_simple_algo(const igraph_t *graph, const igraph_integer_t initial_nod
 
 Auxiliary functions don't need this level of polished docs, however a block comment before their definition, outlining what the function does, is useful and recommended.
 
+Commit to the draft PR once documentation is in place.
+
 ## Step 6. Tests
+Good tests are essential! In igraph:
+- tests sit in the `examples/tests` folder
+- tests are organized for the test suite via `.at` files in the `tests` folder
+
+First, let's add a file called `igraph_simple_algo.c` into `examples/tests`:
+
+```C
+/* -*- mode: C -*-  */
+/*
+   IGraph library.
+   Copyright (C) 2006-2012  Gabor Csardi <csardi.gabor@gmail.com>
+   334 Harvard street, Cambridge, MA 02139 USA
+
+   This program is free software; you can redistribute it and/or modify
+   it under the terms of the GNU General Public License as published by
+   the Free Software Foundation; either version 2 of the License, or
+   (at your option) any later version.
+
+   This program is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+   GNU General Public License for more details.
+
+   You should have received a copy of the GNU General Public License
+   along with this program; if not, write to the Free Software
+   Foundation, Inc.,  51 Franklin Street, Fifth Floor, Boston, MA
+   02110-1301 USA
+
+*/
+
+#include <igraph.h>
+
+#include "test_utilities.inc"
+
+int main() {
+    igraph_t graph;
+    igraph_vector_long_t result;
+
+    /* Set default seed to get reproducible results */
+    igraph_rng_seed(igraph_rng_default(), 0);
+
+    /* Simple unweighted graph */
+    igraph_small(&graph, 10, IGRAPH_UNDIRECTED,
+                 0, 1, 0, 2);
+
+    igraph_simple_algo(graph, &result);
+
+    printf("N of nodes: %d, n of edges: %d.\n", result[0], result[1]);
+
+    igraph_vector_destroy(&result);
+    igraph_destroy(&graph);
+
+    VERIFY_FINALLY_STACK();
+
+    return 0;
+}
+
+```
+
+Then, we create a file `igraph_simple_algo.out` in the same folder that contains the expected result:
+
+```C
+N of nodes: 10, n of edges: 2.
+```
+(pay attention to the line end!).
+
+Finally, we look through the `.at` files in `tests` and identify one that seems related and add a test block:
+
+```
+AT_SETUP([Simple algorithm (igraph_simple_algo): ])
+AT_KEYWORDS([igraph_simple_algo])
+AT_COMPILE_CHECK([tests/igraph_simple_algo.c], [tests/igraph_simple_algo.out])
+AT_CLEANUP
+```
+If none of the `.at` files seems relevant, create a new one, but pay attention to the top part of the file. Feel free to ask the igraph team in the PR chat about this!
+
+Commit once the tests are in place.
 
 ## Step 7. Polishing
+The implementation above is correct conceptually, but contains several bugs, e.g. memory leaks. We have a [checklist for new functions](https://github.com/igraph/igraph/wiki/Checklist-for-new-%28and-old%29-functions) which you should go over to verify that your function is memory safe and in line with the general coding style of igraph:
 
+```C
+int igraph_simple_algo(const igraph_t *graph, const igraph_integer_t initial_node, igraph_vector_long_t *res) {
+    /* this is a simple algorithm that computes the number of nodes and edges in the graph */
+    long int no_of_nodes = igraph_vcount(graph);
+    long int no_of_edges;
 
-TODO
+    igraph_i_simple_algo_count_edges(graph, &no_of_edges);
+
+    IGRAPH_CHECK(igraph_vector_long_init(res, 2));
+
+    res[0] = no_of_nodes;
+    res[1] = no_of_edges;
+
+    /* If everything went well, return no error */
+    return IGRAPH_SUCCESS;
+}
+
+int igraph_i_simple_algo_count_edges(const igraph_t *graph, long int *n) {
+    *n = igraph_ecount(graph);
+    return IGRAPH_SUCCESS;
+}
+```
+
+Among other things, we need to add the function name to `interfaces/functions.def` to ensure the function will be visible in the R language interface.
