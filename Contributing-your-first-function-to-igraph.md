@@ -46,7 +46,7 @@ Each one of us codes in a different style, but typically you would start by deci
 The `include` folder contains header `.h` files with all public function declarations. Each file describes a specific topic within the vast realm of graphs. If you find a header file that is related to your function, open it and add the declaration in a place that looks reasonable, e.g.:
 
 ```C
-DECLDIR int igraph_simple_algo(const igraph_t *graph, const igraph_integer_t initial_node, igraph_vector_t *res);
+DECLDIR int igraph_simple_algo(const igraph_t *graph, const igraph_integer_t initial_node, igraph_vector_int_t *res);
 ```
 
 Notice:
@@ -91,10 +91,25 @@ If you are starting a new `.c` file, at the top of the file you must include igr
 */
 ```
 
-as well as the includes you believe you need - at this stage no exact list is expected - e.g.:
+as well as the includes you believe you need, e.g.:
 
 ```C
 #include "igraph_structural.h"
 #include "igraph_error.h"
 #include "igraph_adjlist.h"
 ```
+
+Note: **at this stage no exact list is expected**, just wing it.
+
+Your function signature is known at this stage, so you can start a skeleton implementation:
+
+```C
+int igraph_simple_algo(const igraph_t *graph, const igraph_integer_t initial_node, igraph_vector_int_t *res) {
+    /* this is a simple algorithm that computes the number of nodes and edges in the graph */
+
+    /* If everything went well, return no error */
+    return IGRAPH_SUCCESS;
+}
+```
+
+It is a good idea at this point to commit into the PR to signal you are ready for the actual implementation.
