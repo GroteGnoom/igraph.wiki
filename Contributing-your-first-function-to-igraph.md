@@ -3,6 +3,8 @@ We regularly receive feature requests and know many graph scientists that would 
 **This page will guide you through a typical journey of adding a function to igraph.**
 
 ## Step 1: Reach out
+<img src="https://aws1.discourse-cdn.com/free1/uploads/igraph/original/1X/5f7c77aa9f52a72a97d90d705f8cab6f2b6d1986.png" width="60">
+
 We try to be friendly and responsive, so why don't you reach out on our [forum](https://igraph.discourse.group/) and propose your idea!
 
 We don't want to police new contributors: just trying to help so you can focus your precious brain power on the algorithm instead of the intricacies of the library.
@@ -46,7 +48,7 @@ Each one of us codes in a different style, but typically you would start by deci
 The `include` folder contains header `.h` files with all public function declarations. Each file describes a specific topic within the vast realm of graphs. If you find a header file that is related to your function, open it and add the declaration in a place that looks reasonable, e.g.:
 
 ```C
-DECLDIR int igraph_simple_algo(const igraph_t *graph, const igraph_integer_t initial_node, igraph_vector_int_t *res);
+DECLDIR int igraph_simple_algo(const igraph_t *graph, const igraph_integer_t initial_node, igraph_vector_long_t *res);
 ```
 
 Notice:
@@ -104,7 +106,7 @@ Note: **at this stage no exact list is expected**, just wing it.
 Your function signature is known at this stage, so you can start a skeleton implementation:
 
 ```C
-int igraph_simple_algo(const igraph_t *graph, const igraph_integer_t initial_node, igraph_vector_int_t *res) {
+int igraph_simple_algo(const igraph_t *graph, const igraph_integer_t initial_node, igraph_vector_long_t *res) {
     /* this is a simple algorithm that computes the number of nodes and edges in the graph */
 
     /* If everything went well, return no error */
@@ -113,3 +115,29 @@ int igraph_simple_algo(const igraph_t *graph, const igraph_integer_t initial_nod
 ```
 
 It is a good idea at this point to commit into the PR to signal you are ready for the actual implementation.
+
+## Step 4: Fleshing out the implementation
+If your function is simple enough, you can just code the algorithm down and commit regularly to get feedback from the igraph team, e.g.:
+
+```C
+int igraph_simple_algo(const igraph_t *graph, const igraph_integer_t initial_node, igraph_vector_long_t *res) {
+    /* this is a simple algorithm that computes the number of nodes and edges in the graph */
+    long int no_of_nodes = igraph_vcount(graph);
+    long int no_of_edges = igraph_ecount(graph);
+
+    igraph_vector_long_init(res, 2);
+
+    res[0] = no_of_nodes;
+    res[1] = no_of_edges;
+
+    /* If everything went well, return no error */
+    return IGRAPH_SUCCESS;
+}
+```
+
+Please, please check our [tips for writing igraph code](https://github.com/igraph/igraph/wiki/Tips-on-writing-igraph-code).
+
+### Auxiliary functions
+If your code is not very simple, you might want to separate chunks of code into auxiliary functions.
+
+TODO
