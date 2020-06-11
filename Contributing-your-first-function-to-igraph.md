@@ -39,7 +39,7 @@ and then refresh the webpage of your repo and at the top you'll find a green but
 
 At that point, we know you've started working on it. Because it's a draft, we also know you're not done with it yet.
 
-## Start coding!
+## Step 3: Start coding!
 ### Public function signature
 Each one of us codes in a different style, but typically you would start by deciding the **name** and **arguments** of your function, i.e. the function **signature**.
 
