@@ -43,7 +43,7 @@ At that point, we know you've started working on it. Because it's a draft, we al
 
 ## Step 3: Start coding!
 ### Public function signature
-Each one of us codes in a different style, but typically you would start by deciding the **name** and **arguments** of your function, i.e. the function **signature**.
+Each one of us codes in a different style, but typically you would start by deciding the **name** (which must start with `igraph_`) and **arguments** of your function, i.e. the function **signature**.
 
 The `include` folder contains header `.h` files with all public function declarations. Each file describes a specific topic within the vast realm of graphs. If you find a header file that is related to your function, open it and add the declaration in a place that looks reasonable, e.g.:
 
@@ -117,7 +117,7 @@ int igraph_simple_algo(const igraph_t *graph, const igraph_integer_t initial_nod
 It is a good idea at this point to commit into the PR to signal you are ready for the actual implementation.
 
 ## Step 4: Fleshing out the implementation
-If your function is simple enough, you can just code the algorithm down and commit regularly to get feedback from the igraph team, e.g.:
+If your function is simple enough, you can just code the algorithm down, e.g.:
 
 ```C
 int igraph_simple_algo(const igraph_t *graph, const igraph_integer_t initial_node, igraph_vector_long_t *res) {
@@ -134,10 +134,64 @@ int igraph_simple_algo(const igraph_t *graph, const igraph_integer_t initial_nod
     return IGRAPH_SUCCESS;
 }
 ```
-
-Please, please check our [tips for writing igraph code](https://github.com/igraph/igraph/wiki/Tips-on-writing-igraph-code).
+The code need not be perfect at this stage, but please check out our [tips for writing igraph code](https://github.com/igraph/igraph/wiki/Tips-on-writing-igraph-code).
 
 ### Auxiliary functions
-If your code is not very simple, you might want to separate chunks of code into auxiliary functions.
+If your code is not very simple, you might want to separate chunks of code into auxiliary functions. In igraph, an aux function that is too specific to become a public - or API - function will not appear in the header files, but only in the `.c` file after (??) the function it supports.
+
+Auxiliary non-public functions have names starting with `igraph_i_` where the `_i_` stands for *internal*, i.e. not for public use. For instance we could outsource the edge calculation to a - rather silly, admittedly - aux function:
+
+```C
+int igraph_simple_algo(const igraph_t *graph, const igraph_integer_t initial_node, igraph_vector_long_t *res) {
+    /* this is a simple algorithm that computes the number of nodes and edges in the graph */
+    long int no_of_nodes = igraph_vcount(graph);
+    long int no_of_edges;
+
+    igraph_i_simple_algo_count_edges(graph, &no_of_edges);
+
+    igraph_vector_long_init(res, 2);
+
+    res[0] = no_of_nodes;
+    res[1] = no_of_edges;
+
+    /* If everything went well, return no error */
+    return IGRAPH_SUCCESS;
+}
+
+int igraph_i_simple_algo_count_edges(const igraph_t *graph, long int *n) {
+    *n = igraph_ecount(graph);
+    return IGRAPH_SUCCESS;
+}
+```
+
+Committing regularly during the fleshing out is common. It gives you savepoints and can elicit useful feedback from the igraph team. Don't worry too much about bad code for now: the PR is in *draft* state, so we won't criticize for silliness or inaccuracies!
+
+## Step 5. Documentation
+Public functions are documented before the function definition in the `.c` file using a special syntax which is described in our [documentation guidelines](https://github.com/igraph/igraph/wiki/Documentation-guidelines). For instance:
+
+```C
+/**
+ * \function igraph_simple_algo
+ * Number of nodes and edges
+ *
+ * This function finds the number of nodes and edges in the graph.
+ *
+ * \param graph The input graph.
+ * \param res Pointer to an uninitialized vector where the results will be stored.
+ * \return Error code.
+ *
+ * Time complexity: O(1), the information is stored in the graph
+ * object already.
+ */
+
+int igraph_simple_algo(const igraph_t *graph, const igraph_integer_t initial_node, igraph_vector_long_t *res) {
+```
+
+Auxiliary functions don't need this level of polished docs, however a block comment before their definition, outlining what the function does, is useful and recommended.
+
+## Step 6. Tests
+
+## Step 7. Polishing
+
 
 TODO
