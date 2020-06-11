@@ -298,7 +298,7 @@ int igraph_i_simple_algo_count_edges(const igraph_t *graph, long int *n) {
 
 Among other things, we need to add the function name to `interfaces/functions.def` to ensure the function will be visible in the R language interface.
 
-## Step 9. Congratulations!
+## Step 8. Congratulations!
 This concludes this simple journey about adding a function to igraph.
 
 For details or if you have suggestions on how to improve this guide, contact us on the [igraph forum](https://igraph.discourse.group/)!
