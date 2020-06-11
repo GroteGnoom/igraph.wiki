@@ -55,5 +55,46 @@ Notice:
 - input arguments that do not change are passed as `const`
 - the result of the function is passed as a pointer after the `const` arguments, and are often the last argument
 
+It is common to push a commit (or several) during this process to discuss the function signature. Feel free to ping us on the forum when you are done or if you are unsure what signature is best!
+
 ### Implementation skeleton
-TODO
+Implementation `.c` files are in the `src` folder. Each file refers to a different topic, however there tend to be more `.c` files than equivalent `.h` header files.
+
+If your function fits into an existing `.c` file, add it at the bottom. If your function is a whole new kind of fish, just make a new `.c` file in `src`.
+
+#### New C file
+If you are starting a new `.c` file, at the top of the file you must include igraph's license message:
+
+```C
+/* -*- mode: C -*-  */
+/*
+   IGraph library.
+   Copyright (C) 2008-2012  Gabor Csardi <csardi.gabor@gmail.com>
+   334 Harvard street, Cambridge, MA 02139 USA
+   Copyright (C) 2019-2020 The igraph development team
+
+   This program is free software; you can redistribute it and/or modify
+   it under the terms of the GNU General Public License as published by
+   the Free Software Foundation; either version 2 of the License, or
+   (at your option) any later version.
+
+   This program is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+   GNU General Public License for more details.
+
+   You should have received a copy of the GNU General Public License
+   along with this program; if not, write to the Free Software
+   Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
+   02110-1301 USA
+
+*/
+```
+
+as well as the includes you believe you need - at this stage no exact list is expected - e.g.:
+
+```C
+#include "igraph_structural.h"
+#include "igraph_error.h"
+#include "igraph_adjlist.h"
+```
