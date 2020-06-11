@@ -279,8 +279,7 @@ int igraph_simple_algo(const igraph_t *graph, const igraph_integer_t initial_nod
     long int no_of_nodes = igraph_vcount(graph);
     long int no_of_edges;
 
-    igraph_i_simple_algo_count_edges(graph, &no_of_edges);
-
+    IGRAPH_CHECK(igraph_i_simple_algo_count_edges(graph, &no_of_edges));
     IGRAPH_CHECK(igraph_vector_long_init(res, 2));
 
     res[0] = no_of_nodes;
