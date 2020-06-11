@@ -5,7 +5,7 @@ We regularly receive feature requests and know many graph scientists that would 
 ## Step 1: Reach out
 <img src="https://aws1.discourse-cdn.com/free1/uploads/igraph/original/1X/5f7c77aa9f52a72a97d90d705f8cab6f2b6d1986.png" width="60">
 
-We try to be friendly and responsive, so why don't you reach out on our [forum](https://igraph.discourse.group/) and propose your idea!
+We are friendly and responsive, so why don't you reach out on our [forum](https://igraph.discourse.group/) and propose your idea!
 
 We don't want to police new contributors: just trying to help so you can focus your precious brain power on the algorithm instead of the intricacies of the library.
 
@@ -53,8 +53,8 @@ DECLDIR int igraph_simple_algo(const igraph_t *graph, const igraph_integer_t ini
 
 Notice:
 - `DECLDIR` comes before anything else
-- many functions return an `int` with an error code
-- input arguments that do not change are passed as `const`
+- many functions return an `int` with an error code. In fact, if your function can fail in any way, it _must_ return an `int` with an igraph error code, and you need to use output arguments for the "real" result of the function.
+- input arguments that do not change are passed as `const`. Atomic C values such as `int`s are passed by value so there is no need to declare them `const` explicitly.
 - the result of the function is passed as a pointer after the `const` arguments, and are often the last argument
 
 It is common to push a commit (or several) during this process to discuss the function signature. Feel free to ping us on the forum when you are done or if you are unsure what signature is best!
@@ -71,9 +71,7 @@ If you are starting a new `.c` file, at the top of the file you must include igr
 /* -*- mode: C -*-  */
 /*
    IGraph library.
-   Copyright (C) 2008-2012  Gabor Csardi <csardi.gabor@gmail.com>
-   334 Harvard street, Cambridge, MA 02139 USA
-   Copyright (C) 2019-2020 The igraph development team
+   Copyright (C) 2020- The igraph development team
 
    This program is free software; you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -106,7 +104,7 @@ Note: **at this stage no exact list is expected**, just wing it.
 Your function signature is known at this stage, so you can start a skeleton implementation:
 
 ```C
-int igraph_simple_algo(const igraph_t *graph, const igraph_integer_t initial_node, igraph_vector_long_t *res) {
+int igraph_simple_algo(const igraph_t *graph, igraph_integer_t initial_node, igraph_vector_long_t *res) {
     /* this is a simple algorithm that computes the number of nodes and edges in the graph */
 
     /* If everything went well, return no error */
@@ -120,12 +118,12 @@ It is a good idea at this point to commit into the PR to signal you are ready fo
 If your function is simple enough, you can just code the algorithm down, e.g.:
 
 ```C
-int igraph_simple_algo(const igraph_t *graph, const igraph_integer_t initial_node, igraph_vector_long_t *res) {
+int igraph_simple_algo(const igraph_t *graph, igraph_integer_t initial_node, igraph_vector_long_t *res) {
     /* this is a simple algorithm that computes the number of nodes and edges in the graph */
     long int no_of_nodes = igraph_vcount(graph);
     long int no_of_edges = igraph_ecount(graph);
 
-    igraph_vector_long_init(res, 2);
+    IGRAPH_CHECK(igraph_vector_long_resize(res, 2));
 
     res[0] = no_of_nodes;
     res[1] = no_of_edges;
@@ -139,17 +137,19 @@ The code need not be perfect at this stage, but please check out our [tips for w
 ### Auxiliary functions
 If your code is not very simple, you might want to separate chunks of code into auxiliary functions. In igraph, an aux function that is too specific to become a public - or API - function will not appear in the header files, but only in the `.c` file after (??) the function it supports.
 
-Auxiliary non-public functions have names starting with `igraph_i_` where the `_i_` stands for *internal*, i.e. not for public use. For instance we could outsource the edge calculation to a - rather silly, admittedly - aux function:
+Auxiliary non-public functions have names starting with `igraph_i_` where the `_i_` stands for *internal*, i.e. not for public use. This function should also be declared `static` to ensure it is not visible to other compilation units (unless you need it from another file of course). For instance we could outsource the edge calculation to a - rather silly, admittedly - aux function:
 
 ```C
-int igraph_simple_algo(const igraph_t *graph, const igraph_integer_t initial_node, igraph_vector_long_t *res) {
+static int igraph_i_simple_algo_count_edges(const igraph_t *graph, long int *n);
+
+int igraph_simple_algo(const igraph_t *graph, igraph_integer_t initial_node, igraph_vector_long_t *res) {
     /* this is a simple algorithm that computes the number of nodes and edges in the graph */
     long int no_of_nodes = igraph_vcount(graph);
     long int no_of_edges;
 
-    igraph_i_simple_algo_count_edges(graph, &no_of_edges);
+    IGRAPH_CHECK(igraph_i_simple_algo_count_edges(graph, &no_of_edges));
 
-    igraph_vector_long_init(res, 2);
+    IGRAPH_CHECK(igraph_vector_long_init(res, 2));
 
     res[0] = no_of_nodes;
     res[1] = no_of_edges;
@@ -158,11 +158,13 @@ int igraph_simple_algo(const igraph_t *graph, const igraph_integer_t initial_nod
     return IGRAPH_SUCCESS;
 }
 
-int igraph_i_simple_algo_count_edges(const igraph_t *graph, long int *n) {
+static int igraph_i_simple_algo_count_edges(const igraph_t *graph, long int *n) {
     *n = igraph_ecount(graph);
     return IGRAPH_SUCCESS;
 }
 ```
+
+If your auxiliary function can fail and it returns an `igraph` error code, you also need to wrap it in `IGRAPH_CHECK`, which takes care of inspecting the returned error code and bailing out early if needed.
 
 Committing regularly during the fleshing out is common. It gives you savepoints and can elicit useful feedback from the igraph team. Don't worry too much about bad code for now: the PR is in *draft* state, so we won't criticize for silliness or inaccuracies!
 
@@ -184,7 +186,7 @@ Public functions are documented before the function definition in the `.c` file 
  * object already.
  */
 
-int igraph_simple_algo(const igraph_t *graph, const igraph_integer_t initial_node, igraph_vector_long_t *res) {
+int igraph_simple_algo(const igraph_t *graph, igraph_integer_t initial_node, igraph_vector_long_t *res) {
 ```
 
 Auxiliary functions don't need this level of polished docs, however a block comment before their definition, outlining what the function does, is useful and recommended.
@@ -202,8 +204,7 @@ First, let's add a file called `igraph_simple_algo.c` into `examples/tests`:
 /* -*- mode: C -*-  */
 /*
    IGraph library.
-   Copyright (C) 2006-2012  Gabor Csardi <csardi.gabor@gmail.com>
-   334 Harvard street, Cambridge, MA 02139 USA
+   Copyright (C) 2020- The igraph development team
 
    This program is free software; you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -237,7 +238,10 @@ int main() {
     igraph_small(&graph, 10, IGRAPH_UNDIRECTED,
                  0, 1, 0, 2);
 
-    igraph_simple_algo(graph, &result);
+    if (igraph_simple_algo(graph, &result)) {
+        printf("igraph_simple_algo() failed unexpectedly.\n");
+        return 1;
+    }
 
     printf("N of nodes: %d, n of edges: %d.\n", result[0], result[1]);
 
