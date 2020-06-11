@@ -116,7 +116,7 @@ int igraph_simple_algo(const igraph_t *graph, const igraph_integer_t initial_nod
 
 It is a good idea at this point to commit into the PR to signal you are ready for the actual implementation.
 
-## Step 4: Fleshing out the implementation
+## Step 4: Flesh out the implementation
 If your function is simple enough, you can just code the algorithm down, e.g.:
 
 ```C
@@ -270,7 +270,7 @@ If none of the `.at` files seems relevant, create a new one, but pay attention t
 
 Commit once the tests are in place.
 
-## Step 7. Polishing
+## Step 7. Polish
 The implementation above is correct conceptually, but contains several bugs, e.g. memory leaks. We have a [checklist for new functions](https://github.com/igraph/igraph/wiki/Checklist-for-new-%28and-old%29-functions) which you should go over to verify that your function is memory safe and in line with the general coding style of igraph:
 
 ```C
