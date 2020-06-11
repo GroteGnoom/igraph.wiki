@@ -1,0 +1,59 @@
+We regularly receive feature requests and know many graph scientists that would like to contribute a new algorithm or function to igraph. Thanks for contributing, don't be shy with those PRs!
+
+**This page will guide you through a typical journey of adding a function to igraph.**
+
+## Step 1: Reach out
+We try to be friendly and responsive, so why don't you reach out on our [forum](https://igraph.discourse.group/) and propose your idea!
+
+We don't want to police new contributors: just trying to help so you can focus your precious brain power on the algorithm instead of the intricacies of the library.
+
+## Step 2: Open a draft pull request
+Once your idea has been discussed a little and it is clear that the function is missing, it's time to open a **draft pull request**. Here's how that goes:
+
+1. Make a GitHub account if you don't have one
+2. Fork the igraph/igraph repo and clone the fork onto your computer.
+3. Pull in the igraph/develop branch to base your own work onto:
+
+```bash
+git remote add igraph https://github.com/igraph/igraph.git
+git fetch igraph
+git checkout -b develop
+git merge igraph/develop
+```
+
+3. Create a branch with the name of your function, e.g.
+
+```bash
+git checkout -b simple_algo
+```
+
+4. Push your branch to your online fork and open the draft pull request:
+
+```bash
+git push --set-upstream origin simple_algo
+```
+
+and then refresh the webpage of your repo and at the top you'll find a green button: **Start pull request**. Click on it and make sure you open:
+- a **draft** PR
+- against the **igraph/develop** branch
+
+At that point, we know you've started working on it. Because it's a draft, we also know you're not done with it yet.
+
+## Start coding!
+### Public function signature
+Each one of us codes in a different style, but typically you would start by deciding the **name** and **arguments** of your function, i.e. the function **signature**.
+
+The `include` folder contains header `.h` files with all public function declarations. Each file describes a specific topic within the vast realm of graphs. If you find a header file that is related to your function, open it and add the declaration in a place that looks reasonable, e.g.:
+
+```C
+DECLDIR int igraph_simple_algo(const igraph_t *graph, const igraph_integer_t initial_node, igraph_vector_t *res);
+```
+
+Notice:
+- `DECLDIR` comes before anything else
+- many functions return an `int` with an error code
+- input arguments that do not change are passed as `const`
+- the result of the function is passed as a pointer after the `const` arguments, and are often the last argument
+
+### Implementation skeleton
+TODO
