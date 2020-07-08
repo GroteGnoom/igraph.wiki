@@ -4,3 +4,7 @@ This wiki contains useful information for `igraph` development.
  - [[Checklist for new (and old) functions]]
  - [[Documentation guidelines]]
  - [[Tips on writing igraph code]]
+
+Tutorials:
+
+- [[Contributing your first function to igraph]]
